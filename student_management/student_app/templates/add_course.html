@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends 'base.html' %}
+{% block content %}
+
+    <h2>Add Course</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<label>Course Name:</label><br>
+<input type="text" name="name"><br><br>
+
+<label>Teacher:</label><br>
+<select name="teacher">
+{% for t in teachers %}
+<option value="{{ t.id }}">{{ t.name }}</option>
+{% endfor %}
+</select><br><br>
+
+<label>Students:</label><br>
+{% for s in students %}
+<input type="checkbox" name="students" value="{{ s.id }}"> {{ s.name }}<br>
+{% endfor %}
+
+<br>
+<button type="submit">Add Course</button>
+</form>
+
+<br>
+<a href="/courses/">⬅ Back to Course List</a>
+{% endblock %}
+
+</body>
+</html>

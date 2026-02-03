@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   {% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-3">Course List</h2>
+
+<a href="/courses/add/" class="btn btn-success mb-3">➕ Add Course</a>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Course</th>
+            <th>Teacher</th>
+            <th>Students</th>
+            <th>Actions</th>
+
+        </tr>
+    </thead>
+    <tbody>
+    {% for c in courses %}
+        <tr>
+    <td>{{ c.name }}</td>
+    <td>{{ c.teacher }}</td>
+    <td>
+        {% for s in c.students.all %}
+            <span class="badge bg-info text-dark">{{ s.name }}</span>
+        {% endfor %}
+    </td>
+    <td>
+        <a href="/courses/edit/{{ c.id }}/" class="btn btn-sm btn-warning">Edit</a>
+        <a href="/courses/delete/{{ c.id }}/" 
+           class="btn btn-sm btn-danger"
+           onclick="return confirm('Are you sure?')">Delete</a>
+    </td>
+</tr>
+
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+
+</body>
+</html>

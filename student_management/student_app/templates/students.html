@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <a href="/logout/">Logout</a>
+<br><br> -->
+    <!-- <a href="/add/">➕ Add Student</a>
+<br><br>
+<a href="/add">Students</a> |
+<a href="/teachers/">Teachers</a>
+<br><br> -->
+<!-- -------------------------- -->
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-3">Student List</h2>
+
+<a href="/add/" class="btn btn-primary mb-3">➕ Add Student</a>
+
+<table class="table table-bordered table-striped">
+<tr>
+    <th>Name</th>
+    <th>Roll No</th>
+    <th>Email</th>
+    <th>Course</th>
+    <th>Actions</th>
+</tr>
+
+{% for s in students %}
+<tr>
+    <td>{{ s.name }}</td>
+    <td>{{ s.roll_no }}</td>
+    <td>{{ s.email }}</td>
+    <td>{{ s.course }}</td>
+    <td>
+        <a href="/edit/{{ s.id }}/" class="btn btn-sm btn-warning">Edit</a>
+        <a href="/delete/{{ s.id }}/" class="btn btn-sm btn-danger"
+           onclick="return confirm('Are you sure?')">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
+
+</body>
+</html>
